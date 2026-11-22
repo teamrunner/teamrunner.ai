@@ -82,12 +82,13 @@ Does asking each member for their facts first change whom the committee hires?
 Differences, file by file
   open → share_first:
     chair.md                 changed  flow changed
+    team.yaml                changed  `name`: open → share_first
 
 Order of runs: permuted rounds from seed 42, each round one run of every condition
   round   1  open · share_first
   round   2  open · share_first</pre></div>
 </div>
-<p>The two conditions differ in one file, <code>chair.md</code>: the line you swapped in step 8. The runs go in rounds, and each round runs every condition once. If the experiment stops early, the conditions are at most one run apart.</p>
+<p>The two conditions differ in <code>chair.md</code>, by the line you swapped in step 8, and in the name each team has in its <code>team.yaml</code>. The runs go in rounds, and each round runs every condition once. If the experiment stops early, the conditions are at most one run apart.</p>
 <p>Now rehearse the whole experiment: all ten runs, with no model, at no cost.</p>
 <div class="via" data-via="browser">
 <p>Choose <b class="ui">Rehearse · free</b>, and watch the runs fill in under <b class="ui">Runs</b>.</p>
@@ -106,7 +107,7 @@ Order of runs: permuted rounds from seed 42, each round one run of every conditi
 </pre></div>
 <p>Before each model call, TeamRunner sets aside what the call could cost. A call that does not fit in what is left is not sent. It is not a cap on your provider's bill. The page starts real runs only when this line is there, unless every model is free; in a terminal it is optional.</p>
 <div class="via" data-via="browser">
-<p><b class="ui">Save</b>, then choose <b class="ui">Run…</b>. The page first shows what the runs would cost against the ceiling, and nothing starts until you confirm. When the runs finish, read <b class="ui">Summary</b>.</p>
+<p><b class="ui">Save</b>, choose <b class="ui">Open in Experiments</b>, then <b class="ui">Run…</b>. The page first shows what the runs would cost against the ceiling, and nothing starts until you confirm. When the runs finish, read <b class="ui">Summary</b>.</p>
 </div>
 <div class="via" data-via="terminal">
 <code class="cmd" data-run="skip">teamrunner experiment share_first_or_not</code>
