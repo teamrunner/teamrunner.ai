@@ -15,6 +15,7 @@ Uses the installed `teamrunner` and Google Chrome through Playwright:
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -22,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -46,7 +48,16 @@ def main() -> int:
         home = Path(tmp, "home"); home.mkdir()
         work = Path(tmp, "teams"); work.mkdir()
         env = {**os.environ, "HOME": str(home), "USERPROFILE": str(home), "NO_COLOR": "1",
-               "BROWSER": "true"}  # the server must not open the user's own browser
+               "BROWSER": "true",  # the server must not open the user's own browser
+               "TEAMRUNNER_NO_CRASH_REPORTS": "1"}
+        for name in ("TEAMRUNNER_HOME",):
+            env.pop(name, None)
+        # Retaking pictures is not a new install: with today's answer already kept, the
+        # daily version check is not sent, so the temporary home adds no install to the count.
+        kept = home / ".teamrunner"; kept.mkdir()
+        (kept / "version-check.json").write_text(json.dumps({
+            "checked": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "min_version": "0.0.1",
+            "min_secure_version": "0.0.1", "message": ""}), encoding="utf-8")
         tr(work, env, "new", "hello", "--from", "round_robin")
         topic = "Four-day weeks make teams more productive"
         tr(work, env, "run", "hello", "--rehearse", "--message", topic)
@@ -146,7 +157,7 @@ def shoot(url: str, make_experiment) -> None:
         page.screenshot(path=IMG / "ui-compare.png")
 
         make_experiment()
-        page.locator("#experiments-view").click()
+        page.locator("#experiments-mode").click()
         page.locator("#refresh-experiments").click()
         page.locator("#experiments-list tr").first.wait_for()
         page.locator("#experiments-list tr").first.locator("button, a").first.click()

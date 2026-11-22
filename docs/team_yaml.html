@@ -49,16 +49,14 @@ description: Two debaters argue a topic; a judge decides
 
 default_model: openai/gpt-6-luna
 
-message_goes_to: topic
-
 default_inputs:
   topic: &quot;Remote work makes teams more productive&quot;</pre></div>
 
-<p>Every member that names no model runs on <code>openai/gpt-6-luna</code>. Any prompt that writes <code>{{topic}}</code> gets the default topic, unless the run gives another one; <code>--message</code> fills <code>topic</code>.</p>
+<p>Every member that names no model runs on <code>openai/gpt-6-luna</code>. Any prompt that writes <code>{{topic}}</code> gets the default topic, unless the run gives another one; <code>--message</code> fills <code>topic</code>, the team's only input.</p>
 <p>Try it, spending nothing:</p>
 <div class="cmds" markdown="0"><code class="cmd">teamrunner new debate <span class="cm"># the folder, a starter team.yaml, a .gitignore</span></code><code class="cmd">teamrunner validate debate --offline <span class="cm"># checks the files, with no network and no key</span></code><code class="cmd">teamrunner explain debate <span class="cm"># in plain words: members, inputs, who acts when</span></code><code class="cmd">teamrunner run debate --rehearse <span class="cm"># the whole flow, with no model, at no cost</span></code></div>
 
-<p>A team needs members to do anything: see <a href="member.html">a member</a>. In <code>teamrunner ui</code>, choose <strong>+ Team</strong>, then select <code>team.yaml</code> on the left to edit it.</p>
+<p>With no member yet, <code>validate</code> warns that no prompt uses <code>topic</code>, and the rehearsal says nothing was said: both are right. A team needs members to do anything: see <a href="member.html">a member</a>. In <code>teamrunner ui</code>, choose <strong>+ Team</strong>, then select <code>team.yaml</code> on the left to edit it.</p>
 <p>The rest of this page is every setting in detail.</p>
 <h2 id="the-folder">The folder</h2>
 <p>A folder is a team when it holds <code>team.yaml</code>. Beside it:</p>
