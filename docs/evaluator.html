@@ -51,7 +51,7 @@ model: anthropic/claude-sonnet-5-5
 params: {max_tokens: 600}
 output:
   evidence: 0
-  better: [advocate, critic]
+  better: [for, against]
   reason: &quot;&quot;
 ---
 You are grading a debate on: {{inputs.topic}}
@@ -68,7 +68,7 @@ sentences.</pre></div>
 
 <p>When the runs are done, the evaluator reads each run's transcript and answers in three fields: a number, a choice and a text. The summary shows <code>evidence.evidence</code> as a mean per condition and <code>evidence.better</code> as the share of each answer; the reasons are in <code>evaluations.csv</code> when you export.</p>
 <p>Try it, spending nothing:</p>
-<div class="cmds" markdown="0"><code class="cmd">teamrunner experiment advocate_model --plan <span class="cm"># the cost of evaluating is its own line in the estimate</span></code><code class="cmd">teamrunner experiment advocate_model --rehearse <span class="cm"># every run and every evaluation, with no model</span></code></div>
+<div class="cmds" markdown="0"><code class="cmd">teamrunner experiment for_model --plan <span class="cm"># the cost of evaluating is its own line in the estimate</span></code><code class="cmd">teamrunner experiment for_model --rehearse <span class="cm"># every run and every evaluation, with no model</span></code></div>
 
 <p>The rest of this page is every setting in detail.</p>
 <h2 id="the-settings-block">The settings block</h2>
@@ -155,7 +155,7 @@ sentences.</pre></div>
 <td>the share of yes, with the Wilson interval</td>
 </tr>
 <tr>
-<td><code>better: [advocate, critic]</code></td>
+<td><code>better: [for, against]</code></td>
 <td>one of these words</td>
 <td>the share of each answer</td>
 </tr>

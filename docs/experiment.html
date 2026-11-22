@@ -43,18 +43,18 @@
 <h1 id="experimentmd">experiment.md</h1>
 <p>An experiment runs versions of a team side by side, many times each, in a fair order, and counts the results the same way for every version. It is one file, <code>experiment.md</code>, in a folder of its own. The team it studies is never edited.</p>
 <h2 id="a-first-experiment">A first experiment</h2>
-<p>Does the model playing the advocate change who wins the debate? Make a folder in your workspace's <code>experiments/</code>, and in it this file:</p>
-<div class="panel" markdown="0"><div class="cap"><span class="label">experiments/advocate_model/experiment.md</span></div><pre>---
-name: advocate-model
+<p>Does the model arguing for the topic change who wins the debate? Make a folder in your workspace's <code>experiments/</code>, and in it this file:</p>
+<div class="panel" markdown="0"><div class="cap"><span class="label">experiments/for_model/experiment.md</span></div><pre>---
+name: for-model
 conditions:
   gpt:
     from: debate
     change:
-      advocate.model: openai/gpt-6-luna
+      for.model: openai/gpt-6-luna
   claude:
     from: debate
     change:
-      advocate.model: anthropic/claude-sonnet-5-5
+      for.model: anthropic/claude-sonnet-5-5
 replications: 20        # 2 conditions × 20 = 40 runs
 seed: 42
 metrics:
@@ -66,11 +66,11 @@ limits:
 
 ## Question
 
-Does the model playing the advocate change who wins the debate?</pre></div>
+Does the model arguing for the topic change who wins the debate?</pre></div>
 
-<p>It names two versions of the team <code>debate</code>, called <strong>conditions</strong>. Each starts <code>from:</code> the team and says what to <code>change:</code> in it; here only the advocate's model differs. Each condition runs 20 times, in an order drawn from <code>seed: 42</code>, and every run's judge's answer is counted. The text below the settings is for people: every run records it.</p>
+<p>It names two versions of the team <code>debate</code>, called <strong>conditions</strong>. Each starts <code>from:</code> the team and says what to <code>change:</code> in it; here only the model of <code>for</code> differs. Each condition runs 20 times, in an order drawn from <code>seed: 42</code>, and every run's judge's answer is counted. The text below the settings is for people: every run records it.</p>
 <p>Try it, spending nothing:</p>
-<div class="cmds" markdown="0"><code class="cmd">teamrunner experiment advocate_model --plan <span class="cm"># the conditions, how they differ, the order, the cost estimate</span></code><code class="cmd">teamrunner experiment advocate_model --rehearse <span class="cm"># every run end to end, with no model, at no cost</span></code><code class="cmd">teamrunner experiment advocate_model <span class="cm"># the real runs</span></code></div>
+<div class="cmds" markdown="0"><code class="cmd">teamrunner experiment for_model --plan <span class="cm"># the conditions, how they differ, the order, the cost estimate</span></code><code class="cmd">teamrunner experiment for_model --rehearse <span class="cm"># every run end to end, with no model, at no cost</span></code><code class="cmd">teamrunner experiment for_model <span class="cm"># the real runs</span></code></div>
 
 <p>In <code>teamrunner ui</code>, the same experiment is under <strong>Experiments</strong>. A shipped example uses everything on this page: <code>teamrunner new my_study --from leader_vs_flat</code>. <em>New in 0.0.7.</em></p>
 <p>The rest of this page is every setting in detail.</p>
@@ -144,7 +144,7 @@ Does the model playing the advocate change who wins the debate?</pre></div>
 </tbody>
 </table>
 <h3 id="name"><code>name:</code></h3>
-<p>Any short text: <code>name: advocate-model</code>. It is shown at the top of the console, the summary and the page. Changing it does not change the study.</p>
+<p>Any short text: <code>name: for-model</code>. It is shown at the top of the console, the summary and the page. Changing it does not change the study.</p>
 <h3 id="conditions"><code>conditions:</code></h3>
 <p>The simple form. Each line under it is one condition: its name, then the team it runs.</p>
 <div class="panel" markdown="0"><div class="cap"><span class="label">experiment.md</span></div><pre>conditions:
@@ -152,7 +152,7 @@ Does the model playing the advocate change who wins the debate?</pre></div>
   bold:
     from: debate
     change:
-      advocate.prompt: file:variants/bold.md</pre></div>
+      for.prompt: file:variants/bold.md</pre></div>
 
 <ul>
 <li><strong>A team alone</strong> (<code>control: debate</code>) runs that team as it is: the control, written like any other condition. <code>from:</code> with <code>change: {}</code> or no <code>change:</code> at all is the same.</li>
@@ -172,17 +172,17 @@ Does the model playing the advocate change who wins the debate?</pre></div>
 </thead>
 <tbody>
 <tr>
-<td><code>advocate.model: openai/gpt-5</code></td>
-<td>one setting of the member <code>advocate</code></td>
+<td><code>for.model: openai/gpt-5</code></td>
+<td>one setting of the member <code>for</code></td>
 <td>the new value</td>
 </tr>
 <tr>
-<td><code>advocate.params.temperature: 0.2</code></td>
+<td><code>for.params.temperature: 0.2</code></td>
 <td>a setting inside a setting</td>
 <td>the new value</td>
 </tr>
 <tr>
-<td><code>advocate.prompt: file:variants/bold.md</code></td>
+<td><code>for.prompt: file:variants/bold.md</code></td>
 <td>the member's prompt, the text below its settings</td>
 <td><code>file:</code> a file with the prompt only</td>
 </tr>
@@ -212,8 +212,8 @@ Does the model playing the advocate change who wins the debate?</pre></div>
 <li><strong><code>file:</code></strong> names a file in the experiment's folder, by its path from there, usually in <code>variants/</code>. A file outside the experiment's folder is refused.</li>
 <li><strong>Only the team's own files.</strong> A change with <code>..</code>, a backslash or a path from the top of the disk, or one that would land outside the condition's copy of the team, is refused, and a change never writes or deletes through a link. <em>New in 0.0.7.</em></li>
 <li><strong>A setting</strong> is any of a member's settings except <code>id</code> and <code>parent_id</code>, which say who a member is, not how it works. A misspelled member or setting is refused with the nearest match (<code>emmma.prompt</code> → did you mean <code>emma</code>?). A setting is changed only on a member the team has; to add a member, add the whole file.</li>
-<li><strong>A setting from a file.</strong> <code>advocate.description: file:variants/long.txt</code> gives the setting the file's text.</li>
-<li><strong><code>remove</code></strong> takes out a whole file. <code>advocate.model: remove</code> is refused: give the setting its new value instead.</li>
+<li><strong>A setting from a file.</strong> <code>for.description: file:variants/long.txt</code> gives the setting the file's text.</li>
+<li><strong><code>remove</code></strong> takes out a whole file. <code>for.model: remove</code> is refused: give the setting its new value instead.</li>
 <li><strong>A prompt file</strong> holds the prompt only. One that starts with a settings block is refused; to change the settings too, change the whole member.</li>
 <li><strong>Whole files first.</strong> Whole-file changes are applied before setting changes, so <code>judge: file:…</code> and <code>judge.model: …</code> together give the new judge that model.</li>
 <li><strong>Not yet.</strong> Changes to <code>whiteboard</code>, to <code>manager.md</code>, and to teams inside teams (<code>subteam/member.model</code>) come in a later version of TeamRunner; <code>--plan</code> says so and runs nothing.</li>

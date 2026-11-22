@@ -104,13 +104,13 @@ params:
 <li><strong>A profile that is not there</strong> is refused at the line that names it, with the nearest profile's name if one is close (<code>carefull.yaml</code> → did you mean <code>careful.yaml</code>?).</li>
 </ul>
 <p><strong>The member's own settings win, key by key.</strong> A member that names a profile and has <code>params:</code> of its own runs with the profile's settings, each replaced by the member's where both give one:</p>
-<div class="panel" markdown="0"><pre># models/careful.yaml          # critic.md
+<div class="panel" markdown="0"><pre># models/careful.yaml          # against.md
 name: openai/gpt-6-luna        model: careful.yaml
 params:                        params:
   reasoning_effort: high         max_tokens: 100
   max_tokens: 4000               temperature: 0.3</pre></div>
 
-<p>The critic runs with <code>reasoning_effort: high</code> (from the profile), <code>max_tokens: 100</code> and <code>temperature: 0.3</code> (its own). <code>teamrunner show debate/critic</code> prints this, with where each value came from.</p>
+<p><code>against</code> runs with <code>reasoning_effort: high</code> (from the profile), <code>max_tokens: 100</code> and <code>temperature: 0.3</code> (its own). <code>teamrunner show debate/against</code> prints this, with where each value came from.</p>
 <h2 id="keys-in-the-file">Keys in the file</h2>
 <p>A profile is part of the team, so it is checked for API keys like every other file, and a key found in it is refused at its line. Keys live in <code>~/.teamrunner/.env</code>.</p>
 <h2 id="related-files">Related files</h2>

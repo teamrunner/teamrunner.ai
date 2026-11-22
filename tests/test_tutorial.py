@@ -1,7 +1,9 @@
 """The tutorial, replayed: every file and command on tutorial.html and its step pages
 (tutorial-1.html onward), in page order.
 
-Files are <pre data-file="hello/...">: written (or replaced) in a fresh folder.
+Files are <pre data-file="hello/...">: written (or replaced) in a fresh workspace, a team's
+in its teams/ folder and an experiment's ("experiments/...") in its experiments/ folder,
+where `teamrunner new` puts a reader's own.
 Edits are <div class="diff" data-edit="hello/...">, shown as a diff: its "-" and
 context lines must be in the file as one block, and become its "+" and context
 lines, everywhere they appear. A diff touches only the lines it shows, so it
@@ -11,7 +13,10 @@ data-expect="text", its output must also contain that text. data-run="skip" mark
 a command that costs money or opens a browser: shown on the page, not replayed.
 Every run is a rehearsal, so no model is called and no key is needed.
 The Browser version of each step names the page's buttons as <b class="ui">; each of
-those labels must appear in the installed `teamrunner ui`'s own files (D137 (6)).
+those labels must be words the installed `teamrunner ui` shows (D137 (6)): the whole of
+a piece of text in its page, of a title, aria-label, placeholder or alt there, or of a
+string in its scripts. A label left only in a comment, or inside a longer sentence, is
+not found.
 
     python tests/test_tutorial.py                 # the tutorial.html beside tests/
     python tests/test_tutorial.py path/to/tutorial.html
@@ -93,14 +98,118 @@ class Steps(html.parser.HTMLParser):
             self._open = None
 
 
+def place(work: Path, path: str) -> Path:
+    """Where a file the page names goes in the workspace: experiments/… as written, and a
+    team's file (hello/team.yaml) in teams/."""
+    return work / path if path.startswith("experiments/") else work / "teams" / path
+
+
 def teamrunner() -> list[str]:
     found = shutil.which("teamrunner")
     return [found] if found else [sys.executable, "-m", "teamrunner"]
 
 
-def ui_files() -> str | None:
-    """The text of the installed `teamrunner ui` page and scripts, from the Python that runs
-    `teamrunner` (this one, or the one named in the script's first line)."""
+SHOWN_ATTRIBUTES = ("title", "aria-label", "placeholder", "alt")
+
+
+class Shown(html.parser.HTMLParser):
+    """The words a page shows: its text outside <script> and <style>, and the attributes a
+    reader sees or hears. Comments are left out."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.texts: list[str] = []
+        self._hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._hidden += 1
+        self.texts.extend(value for name, value in attrs if name in SHOWN_ATTRIBUTES and value)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._hidden:
+            self._hidden -= 1
+
+    def handle_data(self, data):
+        if not self._hidden:
+            self.texts.append(data)
+
+
+def js_strings(source: str) -> list[str]:
+    """The strings in a script: "…", '…', and the fixed parts of `…${…}…`. Comments and
+    regular expressions are stepped over, so nothing in them counts."""
+    found: list[str] = []
+    depths: list[int] = []  # one for each `…${ still open: the { } open inside it
+    last = ""  # the last character of code that was not a space
+    i, n = 0, len(source)
+
+    def template(i: int) -> tuple[int, bool]:
+        """Reads a template from i to its closing ` or its next ${; True when it stopped at ${."""
+        piece: list[str] = []
+        while i < n:
+            c = source[i]
+            if c == "\\":
+                piece.append(source[i + 1:i + 2])
+                i += 2
+            elif c == "`":
+                found.append("".join(piece))
+                return i + 1, False
+            elif source.startswith("${", i):
+                found.append("".join(piece))
+                return i + 2, True
+            else:
+                piece.append(c)
+                i += 1
+        return i, False
+
+    while i < n:
+        c = source[i]
+        if source.startswith("//", i):
+            end = source.find("\n", i)
+            i = n if end < 0 else end
+        elif source.startswith("/*", i):
+            end = source.find("*/", i + 2)
+            i = n if end < 0 else end + 2
+        elif c in "\"'":
+            piece: list[str] = []
+            i += 1
+            while i < n and source[i] not in (c, "\n"):
+                if source[i] == "\\":
+                    i += 1
+                piece.append(source[i:i + 1])
+                i += 1
+            found.append("".join(piece))
+            i, last = i + 1, c
+        elif c == "`" or (c == "}" and depths and depths[-1] == 0):
+            if c == "}":
+                depths.pop()
+            i, inside = template(i + 1)
+            if inside:
+                depths.append(0)
+            last = "`"
+        elif c == "/" and (not last or last in "(,=:[!&|?{};+-*%<>~^"):  # a regular expression
+            i += 1
+            in_class = False
+            while i < n and source[i] != "\n" and (in_class or source[i] != "/"):
+                if source[i] == "\\":
+                    i += 1
+                elif source[i] in "[]":
+                    in_class = source[i] == "["
+                i += 1
+            i, last = i + 1, "/"
+        else:
+            if depths and c in "{}":
+                depths[-1] += 1 if c == "{" else -1
+            if not c.isspace():
+                last = c
+            i += 1
+    return found
+
+
+def ui_texts() -> set[str] | None:
+    """Every piece of text the installed `teamrunner ui` can show, with runs of spaces made
+    one: from its page and its scripts, in the Python that runs `teamrunner` (this one, or
+    the one named in the script's first line)."""
     pythons = [sys.executable]
     found = shutil.which("teamrunner")
     if found:
@@ -119,9 +228,21 @@ def ui_files() -> str | None:
             continue
         static = Path(done.stdout.strip())
         if done.returncode == 0 and static.is_dir():
-            return "\n".join(f.read_text(encoding="utf-8", errors="replace")
-                             for f in sorted(static.iterdir()) if f.suffix in (".html", ".js"))
+            return shown_texts(static)
     return None
+
+
+def shown_texts(static: Path) -> set[str]:
+    """The same, for the page and scripts in one folder."""
+    texts: list[str] = []
+    for f in sorted(static.iterdir()):
+        if f.suffix == ".html":
+            page = Shown()
+            page.feed(f.read_text(encoding="utf-8", errors="replace"))
+            texts += page.texts
+        elif f.suffix == ".js":
+            texts += js_strings(f.read_text(encoding="utf-8", errors="replace"))
+    return {" ".join(t.split()) for t in texts}
 
 
 def main() -> int:
@@ -144,11 +265,11 @@ def main() -> int:
         print(f"{page}: no marked files or commands found")
         return 1
 
-    page_text = ui_files()
-    if page_text is None:
+    shown = ui_texts()
+    if shown is None:
         print("  ✗ could not find the installed teamrunner ui's files to check the button names")
         return 1
-    missing = sorted({label for label in parser.labels if label not in page_text})
+    missing = sorted({label for label in parser.labels if " ".join(label.split()) not in shown})
     if missing:
         print("  ✗ the tutorial names buttons teamrunner ui does not have: " + ", ".join(missing))
         return 1
@@ -161,18 +282,21 @@ def main() -> int:
         env.update(HOME=str(home), USERPROFILE=str(home))
         work = Path(tmp, "work")
         work.mkdir()
+        # A person is asked once where their workspace is, and their teams and experiments
+        # are then found by name. Nobody is asked here, so the workspace is named.
+        env["TEAMRUNNER_WORKSPACE"] = str(work)
         version = subprocess.run(teamrunner() + ["--version"], capture_output=True, text=True,
                                  encoding="utf-8", env=env).stdout.strip()
         print(f"{page.name}: {files} files and edits, {runs} commands, with {version}")
         for kind, what, extra in parser.steps:
             if kind == "file":
-                target = work / what
+                target = place(work, what)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(extra, encoding="utf-8")
                 print(f"  wrote {what}")
                 continue
             if kind == "edit":
-                target, (old, new) = work / what, extra
+                target, (old, new) = place(work, what), extra
                 text = target.read_text(encoding="utf-8") if target.exists() else ""
                 if old not in text:
                     print(f"  ✗ edit {what}\n    these lines are not in it:\n"

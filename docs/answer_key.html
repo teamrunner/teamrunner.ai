@@ -185,7 +185,7 @@ reports:
   - suppressed</pre></div>
 
 <p>If Noah flags line 12 in round one and Emma's report has only 10 and 15, <code>suppressed</code> is 1.</p>
-<p><code>compare:</code> holds exactly <code>raised:</code> and <code>reported:</code>. Each is a source, written with its own <code>stage:</code> as above, or as the source alone (<code>raised: everyone.output.flagged_lines</code>). One without the other is refused. A key with both <code>source:</code> and <code>compare:</code> is meant to be refused; in this version it stops <code>--plan</code> with an unexpected error instead, so give one or the other.</p>
+<p><code>compare:</code> holds exactly <code>raised:</code> and <code>reported:</code>. Each is a source, written with its own <code>stage:</code> as above, or as the source alone (<code>raised: everyone.output.flagged_lines</code>). One without the other is refused. A key with both <code>source:</code> and <code>compare:</code> is refused: an answer key reads the team's answer from one or the other, not both.</p>
 <h3 id="reports"><code>reports:</code></h3>
 <p>A list of what to count. Each becomes a measure, named <code>&lt;name&gt;.&lt;report&gt;</code>.</p>
 <p>With <code>source:</code>:</p>

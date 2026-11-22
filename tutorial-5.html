@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Step 5: Typed answers and decisions — TeamRunner tutorial</title>
-<meta name="description" content="TeamRunner tutorial, step 5 of 9: Typed answers and decisions.">
+<meta name="description" content="TeamRunner tutorial, step 5 of 10: Typed answers and decisions.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@ document.documentElement.setAttribute('data-via',v)})();
   </div>
 </header>
 <main class="doc" data-step="5">
-<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="9" aria-valuenow="5" aria-label="Tutorial progress"><span><a href="tutorial.html">Tutorial</a> · Step 5 of 9</span><div class="bar"><i style="width:56%"></i></div></div>
+<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="5" aria-label="Tutorial progress"><span><a href="tutorial.html">Tutorial</a> · Step 5 of 10</span><div class="bar"><i style="width:50%"></i></div></div>
 <h2 id="decisions"><span class="stepno">Step 5</span>Typed answers and decisions</h2>
 <div class="via-switch" role="group" aria-label="Follow this tutorial"><span>follow in</span><button type="button" data-via="browser" aria-pressed="true">Browser</button><button type="button" data-via="terminal" aria-pressed="false">Terminal</button></div>
 <p>Look at the top of <code>debate/judge.md</code>:</p>
@@ -59,7 +59,7 @@ output:
 <div class="panel"><div class="cap"><span class="label">debate/judge.md</span><span class="label">change these lines</span></div><div class="diff" data-edit="debate/judge.md"><div class="m">-   winner: [for, against]</div><div class="p">+   winner: [for, against, tie]</div></div></div>
 <p>TeamRunner <b>validates</b> a team: it reads every file and points at any mistake, with the line and a fix, before a single token is spent. Then rehearse.</p>
 <div class="via" data-via="browser">
-<p><b class="ui">Save</b>, and the page validates for you: any problem appears under <b class="ui">Validation</b>, and selecting it opens the file at that line. Then rehearse with <b class="ui">Run…</b>.</p>
+<p><b class="ui">Save</b>, and the page validates for you: any problem appears under <b class="ui">To fix</b>, and selecting it opens the file at that line. Then rehearse with <b class="ui">Run…</b>.</p>
 </div>
 <div class="via" data-via="terminal">
 <code class="cmd" data-run data-expect="OK">teamrunner validate debate --offline</code>
@@ -79,7 +79,7 @@ output:
 <p><code>--fail--> for</code> sends a failed speech back. <code>--pass,*3--> done</code> reads “on pass, or the third time, this turn is done”: every loop needs a limit, so a debate always ends. Give each speaker one retry instead of two. The same line appears for both sides, and the change applies to both:</p>
 <div class="panel"><div class="cap"><span class="label">checked/chair.md</span><span class="label">in both places</span></div><div class="diff" data-edit="checked/chair.md"><div class="m">- fact_checker --pass,*3--&gt; done</div><div class="p">+ fact_checker --pass,*2--&gt; done</div></div></div>
 <div class="via" data-via="browser">
-<p><b class="ui">Save</b>, check <b class="ui">Validation</b>, and rehearse.</p>
+<p><b class="ui">Save</b>, check the note beside <b class="ui">Validate</b>, and rehearse.</p>
 </div>
 <div class="via" data-via="terminal">
 <code class="cmd" data-run data-expect="OK">teamrunner validate checked --offline</code>

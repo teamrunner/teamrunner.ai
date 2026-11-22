@@ -161,7 +161,7 @@ footer a:hover{color:var(--ink)}
   .why{grid-template-columns:minmax(0,1fr)}
   .idea{grid-template-columns:minmax(0,1fr);gap:6px}
   footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  nav{display:none}
+  .top nav{display:none}
 }
 @media (prefers-reduced-motion:no-preference){
   .btn,.copy,nav a{transition:color .15s,background-color .15s}

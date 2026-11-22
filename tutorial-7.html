@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Step 7: Private information — TeamRunner tutorial</title>
-<meta name="description" content="TeamRunner tutorial, step 7 of 9: Private information.">
+<meta name="description" content="TeamRunner tutorial, step 7 of 10: Private information.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@ document.documentElement.setAttribute('data-via',v)})();
   </div>
 </header>
 <main class="doc" data-step="7">
-<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="9" aria-valuenow="7" aria-label="Tutorial progress"><span><a href="tutorial.html">Tutorial</a> · Step 7 of 9</span><div class="bar"><i style="width:78%"></i></div></div>
+<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="7" aria-label="Tutorial progress"><span><a href="tutorial.html">Tutorial</a> · Step 7 of 10</span><div class="bar"><i style="width:70%"></i></div></div>
 <h2 id="private"><span class="stepno">Step 7</span>Private information</h2>
 <div class="via-switch" role="group" aria-label="Follow this tutorial"><span>follow in</span><button type="button" data-via="browser" aria-pressed="true">Browser</button><button type="button" data-via="terminal" aria-pressed="false">Terminal</button></div>
 <p>So far everyone knows the same things. The example <code>hiring_committee</code> is a committee choosing a Director of Operations, where each member also knows two facts the others don't. Copy it into a team called <code>committee</code>:</p>
@@ -54,10 +54,10 @@ document.documentElement.setAttribute('data-via',v)})();
 <div class="via" data-via="terminal">
 <code class="cmd" data-run data-expect="committee">teamrunner new committee --from hiring_committee</code>
 </div>
-<p>This committee is a bigger job than the debate: ten turns a meeting, with longer instructions, and step 8 runs it ten times. That is more than the demo model is for, so from here the tutorial uses a model of your own: Gemma 4, through <a href="https://openrouter.ai">OpenRouter</a>, one key for many providers' models. The example runs on Claude through Anthropic; change the model its members share. It is a model profile, <code>models/member.yaml</code>, named once in <code>team.yaml</code>:</p>
-<div class="panel"><div class="cap"><span class="label">committee/models/member.yaml</span><span class="label">change this line</span></div><div class="diff" data-edit="committee/models/member.yaml"><div class="m">- name: anthropic/claude-haiku-5-5</div><div class="p">+ name: openrouter/google/gemma-4-31b-it</div></div></div>
+<p>This committee is a bigger job than the debate: ten turns a meeting, with longer instructions, and step 8 runs it ten times. That is more than the demo model is for, so from here the tutorial uses a model of your own: Gemma 4, through <a href="https://openrouter.ai">OpenRouter</a>, one key for many providers' models. The example runs on Claude through Anthropic; change the model its members share, and the note above it that says which key it needs. It is a model profile, <code>models/member.yaml</code>, named once in <code>team.yaml</code>:</p>
+<div class="panel"><div class="cap"><span class="label">committee/models/member.yaml</span><span class="label">change these lines</span></div><div class="diff" data-edit="committee/models/member.yaml"><div class="m">- # Requires ANTHROPIC_API_KEY in ~/.teamrunner/.env.</div><div class="p">+ # Requires OPENROUTER_API_KEY in ~/.teamrunner/.env.</div><div class="m">- name: anthropic/claude-haiku-5-5</div><div class="p">+ name: openrouter/google/gemma-4-31b-it</div></div></div>
 <div class="via" data-via="browser">
-<p>Open <code>models/member.yaml</code> in the committee's files, change the line, and <b class="ui">Save</b>.</p>
+<p>Open <code>models/member.yaml</code> in the committee's files, change the two lines, and <b class="ui">Save</b>.</p>
 </div>
 <p>A model of your own needs an <a class="t" tabindex="0" data-tip="A password-like code from a model provider that lets TeamRunner use its models. The provider bills you for what you use.">API key</a>: a code from the provider that lets TeamRunner use it, billed by the provider. Make an account at OpenRouter, add a few dollars of credit and create a key. TeamRunner keeps keys in one file, <code>~/.teamrunner/.env</code>: a file called <code>.env</code> in a folder called <code>.teamrunner</code> in your home folder. It is never inside a team, because team folders get shared and a key would go with them. Without it, a real run stops before anything is spent and says which key it needs.</p>
 <div class="via" data-via="browser">
@@ -92,6 +92,7 @@ The others have not seen your notes.</pre></div>
 <code class="cmd" data-run="skip">teamrunner run committee</code>
 <code class="cmd" data-run data-expect="decision">teamrunner runs committee</code>
 </div>
+<p>TeamRunner estimates each run's cost from list prices. This model may not be in its price table. Then the cost shows as <code>$?</code>, and a note says how to add the price to <code>~/.teamrunner/prices.yaml</code>. What you paid is on OpenRouter's billing page.</p>
 <p>The packet makes Avery look best; the six private facts together make Blake the clear choice. In 1985 Stasser and Titus found that human groups mostly discuss what they all already know, and pick Avery. What did your committee do?</p>
 <div class="nextprev"><a class="tnav" href="tutorial-6.html">← Step 6: Tools, through a toolkeeper</a><a class="tnav" href="tutorial-8.html">Step 8: A first experiment, by hand →</a></div>
 </main>

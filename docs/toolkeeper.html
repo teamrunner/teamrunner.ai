@@ -144,8 +144,8 @@ ask the web toolkeeper.</pre></div>
 <td>The fact checker may use it; the terms listed replace those in <code>tools:</code>, and the rest stay as they are there</td>
 </tr>
 <tr>
-<td><code>advocate: deny</code></td>
-<td>The advocate is refused</td>
+<td><code>for: deny</code></td>
+<td><code>for</code> is refused</td>
 </tr>
 </tbody>
 </table>
@@ -163,7 +163,7 @@ ask the web toolkeeper.</pre></div>
   web_search_brave: {}
 others: standard          # everyone may search, five calls a turn
 access:
-  advocate: deny          # except the advocate</pre></div>
+  for: deny               # except the member for</pre></div>
 
 <p>A toolkeeper open to everyone with no limits of its own is still a member: every request still goes through it and is logged. Because <code>others</code>, <code>standard</code> and <code>deny</code> are words this file uses, no member may be named <code>others.md</code>, <code>standard.md</code> or <code>deny.md</code>.</p>
 <h3 id="description"><code>description:</code></h3>

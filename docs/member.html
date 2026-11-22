@@ -47,7 +47,7 @@
 <div class="panel" markdown="0"><pre>---
 description: Decides who argued better
 output:
-  winner: [advocate, critic]
+  winner: [for, against]
   reasoning: &quot;&quot;
 ---
 You have watched a debate on:
@@ -57,7 +57,7 @@ You have watched a debate on:
 Decide which side argued better. Announce the winner and explain
 your decision in one paragraph.</pre></div>
 
-<p>The member is called <code>judge</code>, after its file. It names no model, so it runs on the team's <code>default_model:</code>. <code>{{topic}}</code> is filled with the team's input <code>topic</code> before the judge's turn. Besides its words, the judge answers two typed fields: <code>winner</code>, one of <code>advocate</code> or <code>critic</code>, and <code>reasoning</code>, text.</p>
+<p>The member is called <code>judge</code>, after its file. It names no model, so it runs on the team's <code>default_model:</code>. <code>{{topic}}</code> is filled with the team's input <code>topic</code> before the judge's turn. Besides its words, the judge answers two typed fields: <code>winner</code>, one of <code>for</code> or <code>against</code>, and <code>reasoning</code>, text.</p>
 <p>Try it, spending nothing:</p>
 <div class="cmds" markdown="0"><code class="cmd">teamrunner validate debate --offline <span class="cm"># checks every file, with no network and no key</span></code><code class="cmd">teamrunner show debate/judge <span class="cm"># the judge as it will run: model, settings, and where each came from</span></code><code class="cmd">teamrunner run debate --rehearse <span class="cm"># no model: placeholder words, a random winner, at no cost</span></code></div>
 
@@ -165,7 +165,7 @@ your decision in one paragraph.</pre></div>
 <h3 id="output"><code>output:</code></h3>
 <p>Typed fields the member answers besides its words. They are the only part of a reply that the flow's decisions and an experiment's metrics may read: TeamRunner never searches free text for words.</p>
 <div class="panel" markdown="0"><pre>output:
-  winner: [advocate, critic]   # a choice between these
+  winner: [for, against]   # a choice between these
   reasoning: &quot;&quot;                # text
   score: 0                     # a number
   sure: false                  # true or false</pre></div>
