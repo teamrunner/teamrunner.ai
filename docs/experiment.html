@@ -56,7 +56,7 @@ conditions:
     change:
       for.model: anthropic/claude-sonnet-5-5
 replications: 20        # 2 conditions × 20 = 40 runs
-seed: 42
+seed: 1
 metrics:
   - judge.output.winner
 limits:
@@ -68,7 +68,7 @@ limits:
 
 Does the model arguing for the topic change who wins the debate?</pre></div>
 
-<p>It names two versions of the team <code>debate</code>, called <strong>conditions</strong>. Each starts <code>from:</code> the team and says what to <code>change:</code> in it; here only the model of <code>for</code> differs. Each condition runs 20 times, in an order drawn from <code>seed: 42</code>, and every run's judge's answer is counted. The text below the settings is for people: every run records it.</p>
+<p>It names two versions of the team <code>debate</code>, called <strong>conditions</strong>. Each starts <code>from:</code> the team and says what to <code>change:</code> in it; here only the model of <code>for</code> differs. Each condition runs 20 times, in an order drawn from <code>seed: 1</code>, and every run's judge's answer is counted. The text below the settings is for people: every run records it.</p>
 <p>Try it, spending nothing:</p>
 <div class="cmds" markdown="0"><code class="cmd">teamrunner experiment for_model --plan <span class="cm"># the conditions, how they differ, the order, the cost estimate</span></code><code class="cmd">teamrunner experiment for_model --rehearse <span class="cm"># every run end to end, with no model, at no cost</span></code><code class="cmd">teamrunner experiment for_model <span class="cm"># the real runs</span></code></div>
 

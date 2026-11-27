@@ -101,7 +101,7 @@ def experiment(work: Path, env: dict) -> None:
     study.mkdir()
     (study / "experiment.md").write_text(
         "---\nname: rounds-or-not\nconditions:\n  rounds: ../hello\n  one_turn_each:\n"
-        "    from: ../hello\n    change: {chair: remove}\nreplications: 3\nseed: 7\n"
+        "    from: ../hello\n    change: {chair: remove}\nreplications: 3\nseed: 1\n"
         "metrics:\n  - judge.output.winner\n---\n\n## Question\n\n"
         "Does arguing in rounds change who wins?\n", encoding="utf-8")
     tr(work, env, "experiment", "./rounds_or_not", "--rehearse")

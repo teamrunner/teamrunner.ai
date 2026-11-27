@@ -61,7 +61,7 @@ conditions:
   open: open
   share_first: share_first
 replications: 5        # 2 conditions × 5 = 10 runs
-seed: 42
+seed: 1
 metrics:
   - clerk.output.decision
 ---
@@ -70,23 +70,24 @@ metrics:
 
 Does asking each member for their facts first change whom the committee hires?
 </pre></div>
-<p><code>conditions:</code> are the versions you compare. Here each one is a team of yours as it is: the condition <code>open</code> is the team <code>open</code>, and <code>share_first</code> is the team <code>share_first</code>. <code>replications: 5</code> runs each one five times. <code>seed: 42</code> fixes the order of the runs, so the design is the same every time; it cannot make a model give the same answer twice. <code>metrics:</code> says what to count: the clerk's <code>decision</code>. The words below the settings are for people, and every run records them.</p>
+<p><code>conditions:</code> are the versions you compare. Here each one is a team of yours as it is: the condition <code>open</code> is the team <code>open</code>, and <code>share_first</code> is the team <code>share_first</code>. <code>replications: 5</code> runs each one five times. <code>seed: 1</code> fixes the order of the runs, so the design is the same every time; it cannot make a model give the same answer twice. <code>metrics:</code> says what to count: the clerk's <code>decision</code>. The words below the settings are for people, and every run records them.</p>
 <p>First, the plan. It builds both conditions, checks them as teams, and shows how they differ, the order of the runs and what they would cost. It spends nothing.</p>
 <div class="via" data-via="browser">
 <p><b class="ui">Plan</b> shows it.</p>
 </div>
 <div class="via" data-via="terminal">
 <code class="cmd" data-run data-expect="Differences, file by file">teamrunner experiment share_first_or_not --plan</code>
-<div class="panel out"><div class="cap"><span class="label">part of the plan</span></div><pre>share-first-or-not · 2 conditions × 5 replications = 10 runs · seed 42
+<div class="panel out"><div class="cap"><span class="label">part of the plan</span></div><pre>share-first-or-not · 2 conditions × 5 replications = 10 runs · seed 1
 
 Differences, file by file
   open → share_first:
     chair.md                 changed  flow changed
     team.yaml                changed  `name`: open → share_first
 
-Order of runs: permuted rounds from seed 42, each round one run of every condition
-  round   1  open · share_first
-  round   2  open · share_first</pre></div>
+Order of runs: permuted rounds from seed 1, each round one run of every condition
+  round   1  share_first · open
+  round   2  share_first · open
+  round   3  open · share_first</pre></div>
 </div>
 <p>The two conditions differ in <code>chair.md</code>, by the line you swapped in step 8, and in the name each team has in its <code>team.yaml</code>. The runs go in rounds, and each round runs every condition once. If the experiment stops early, the conditions are at most one run apart.</p>
 <p>Now rehearse the whole experiment: all ten runs, with no model, at no cost.</p>
