@@ -132,10 +132,11 @@ inputs:
 </tr>
 </tbody>
 </table>
-<p>A run with an input in neither stops with what is needed: the team needs <code>topic</code>, which has no default; give it with <code>--message</code>, <code>--file</code> or <code>--task-file</code>, or add it under <code>default_inputs:</code>. Every input is recorded in the run's <code>record.json</code> as <code>given</code> or <code>default</code>.</p>
+<p>A run with an input in neither stops with what is needed: the team needs <code>topic</code>, which has no default; give it with <code>--message</code>, <code>--file</code>, <code>--input</code> or <code>--task-file</code>, or add it under <code>default_inputs:</code>. Every input is recorded in the run's <code>record.json</code> as <code>given</code> or <code>default</code>.</p>
 <h2 id="teamrunner-run---task-file"><code>teamrunner run --task-file</code></h2>
 <p><code>teamrunner run &lt;team&gt; --task-file &lt;path&gt;</code> gives one run the task's inputs. The path is from where you are, or from your home folder if it starts with <code>~</code>; a path with no file is refused.</p>
-<p><code>--message</code> and <code>--file</code> go with it: they fill the one input <code>message_goes_to:</code> names, and the task fills the rest. The same input given by both is refused: <code>code</code> is given twice, by <code>--message</code> and by the task file.</p>
+<p><code>--message</code> and <code>--file</code> go with it: they fill the one input <code>message_goes_to:</code> names, and the task fills the rest. The same input given by both is refused: <code>code</code> is given twice: by the task file and by <code>--message</code>.</p>
+<p>For a few inputs, <code>--input name=value</code> (<code>-i</code>, repeated) gives them without a file: <code>-i motion="Should zoos be abolished?" -i opening_side=pro</code>. The value is the text after the first <code>=</code>, as typed; a number or a list comes from a task file. It goes with <code>--task-file</code> and <code>--message</code>, and an input given twice is refused the same way. <em>New in 0.0.8.</em></p>
 <h2 id="in-an-experiment">In an experiment</h2>
 <p><a href="experiment.html#task"><code>task:</code></a> in <code>experiment.md</code> names a task file by its path from the experiment's folder, with or without its ending (<code>.yaml</code> or <code>.yml</code>): <code>task: tasks/order_summary</code>. A name with no file is refused with the nearest file in <code>tasks/</code> (<code>tasks/order_sumary</code> → did you mean <code>tasks/order_summary</code>?).</p>
 <p>Every condition then gets the same inputs, so an edit to the team's <code>default_inputs:</code> cannot change the task. The rules above apply to each condition: an input the task gives must be one that condition's prompts use, and an input a condition needs must come from the task or that team's defaults. A <a href="variant.html">variant</a> prompt that adds a placeholder needs its input here.</p>
@@ -150,7 +151,7 @@ inputs:
 <li><a href="evaluator.html">An evaluator</a>: reads an input with <code>{{inputs.&lt;name&gt;}}</code>.</li>
 <li><a href="answer_key.html">An answer key</a>: the known answer the task's inputs are about.</li>
 </ul>
-<p class="version">Describes TeamRunner 0.0.7. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
+<p class="version">Describes TeamRunner 0.0.8. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
 </main>
 <footer><div class="wrap"><div><p style="margin-top:8px">Copyright 2026 Kumar Muthuraman. Published and maintained by Serenity Partners LLC.</p>
       <p style="margin-top:8px">Engine and documentation: <a href="../LICENSE">GPL-3.0-or-later</a>. Designated examples, starter files and authoring guide: <a href="../templates-LICENSE">MIT-0</a>. Your own work is not automatically GPL; provider terms and third-party rights still apply.</p>

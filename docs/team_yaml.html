@@ -77,7 +77,7 @@ default_inputs:
 <p><strong>Not yet.</strong> <code>manager.md</code>, <code>whiteboard.yaml</code>, a <code>tools/</code> folder of your own and a team inside a team (a subfolder with its own <code>team.yaml</code>) are refused: each "comes in a later version of TeamRunner". <code>pathways.yaml</code> and <code>state.yaml</code> are refused as no longer used.</p>
 <h2 id="the-settings">The settings</h2>
 <p><code>team.yaml</code> holds one <code>name: value</code> line per setting. JSON is read too. Every setting is optional.</p>
-<p>A file that is not valid YAML is refused at the line where reading failed. A file that holds a list, or anything other than <code>name: value</code> lines, is refused. A file that is not UTF-8 text, or cannot be read, is refused with the line and how to fix it. <em>New in 0.0.7.</em> An empty file is a team with every default.</p>
+<p>A file that is not valid YAML is refused at the line where reading failed. A file that holds a list, or anything other than <code>name: value</code> lines, is refused. A file that is not UTF-8 text, or cannot be read, is refused with the line and how to fix it. <em>New in 0.0.7.</em> A tab between words, or after <code>name:</code>, is read as a space, as YAML allows; a tab that indents a line is refused at that line: YAML needs spaces to indent. <em>New in 0.0.8.</em> An empty file is a team with every default.</p>
 <p>Any word the file does not know is refused with the nearest known word (<code>default_modle</code> → did you mean <code>default_model</code>?). Three old words say what to do instead: <code>spec_version:</code> (files carry no version line; delete it), <code>defaults:</code> (put <code>model:</code> on each member, or give the team <code>default_model:</code>) and <code>channels:</code> (who sees what comes in a later version; for now everyone reads everything said).</p>
 <table>
 <thead>
@@ -167,9 +167,9 @@ default_inputs:
 <p>The input that <code>--message "&lt;text&gt;"</code> and <code>--file &lt;path&gt;</code> fill, when you run the team: <code>message_goes_to: topic</code>. It lets the prompts keep a name that reads well.</p>
 <ul>
 <li>It names one input, one word of letters, digits and underscores. An input no prompt uses is refused, with the nearest input's name (<code>topc</code> → did you mean <code>topic</code>?).</li>
-<li><strong>Without it</strong>, <code>--message</code> fills the input named <code>message</code> if a prompt uses one, or else the team's only input if it has exactly one.</li>
+<li><strong>Without it</strong>, <code>--message</code> fills the input named <code>message</code> if a prompt uses one, or else the team's only input if it has exactly one. The run says which, under its first line: <code>your message went to topic, the team's only input</code>. <em>New in 0.0.8.</em></li>
 <li>If neither works (several inputs and no <code>message_goes_to:</code>), a run with <code>--message</code> stops before any turn, saying the team has nowhere to put it.</li>
-<li><code>--message</code> and <code>--file</code> cannot both be given. A task file (<code>--task-file</code>) gives inputs by name and does not need this line; giving the same input both ways stops the run.</li>
+<li><code>--message</code> and <code>--file</code> cannot both be given. A task file (<code>--task-file</code>) and <code>--input name=value</code> give inputs by name and do not need this line; giving the same input both ways stops the run.</li>
 </ul>
 <h3 id="default_inputs"><code>default_inputs:</code></h3>
 <p>The value of each input when a run does not give one, one <code>name: value</code> line each. An input is a placeholder a member's prompt uses, such as <code>{{topic}}</code> (see <a href="member.html#the-prompt">the prompt</a>).</p>
@@ -181,7 +181,7 @@ default_inputs:
 <li><strong>Names</strong> are one word: letters, digits and underscores. <code>my-input:</code> is refused.</li>
 <li><strong>Values</strong> are text (quote it: <code>no</code> and <code>on</code> stay words, but quoting is safest), a number, <code>true</code>/<code>false</code>, a list or a block of settings. A list or a block reaches the prompt written as JSON. A line with no value (<code>extra:</code>) is refused: an input with no default is left out.</li>
 <li><strong>An input no prompt uses</strong> is a warning, with the nearest used name.</li>
-<li><strong>An input a prompt uses with no default</strong> is a warning: every run must then give it, with <code>--message</code>, <code>--file</code> or <code>--task-file</code>. A run that does not stops before any tokens are spent, naming the input.</li>
+<li><strong>An input a prompt uses with no default</strong> is a warning: every run must then give it, with <code>--message</code>, <code>--file</code>, <code>--input</code> or <code>--task-file</code>. A run that does not stops before any tokens are spent, naming the input.</li>
 <li><code>default_inputs:</code> that is not a block of <code>name: value</code> lines (<code>default_inputs: hello</code>) is refused.</li>
 </ul>
 <p>When a run starts, it says which inputs were given and which came from the defaults, and its record keeps the same.</p>
@@ -197,7 +197,7 @@ default_inputs:
 <li><a href="experiment.html">experiment.md</a>: runs versions of this team side by side, with <code>task:</code> in place of <code>default_inputs:</code>.</li>
 <li><a href="task.html">A task</a>: several inputs in one file, for <code>--task-file</code>.</li>
 </ul>
-<p class="version">Describes TeamRunner 0.0.7. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
+<p class="version">Describes TeamRunner 0.0.8. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
 </main>
 <footer><div class="wrap"><div><p style="margin-top:8px">Copyright 2026 Kumar Muthuraman. Published and maintained by Serenity Partners LLC.</p>
       <p style="margin-top:8px">Engine and documentation: <a href="../LICENSE">GPL-3.0-or-later</a>. Designated examples, starter files and authoring guide: <a href="../templates-LICENSE">MIT-0</a>. Your own work is not automatically GPL; provider terms and third-party rights still apply.</p>
