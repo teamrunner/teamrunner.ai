@@ -129,6 +129,7 @@ your decision in one paragraph.</pre></div>
 <div class="panel" markdown="0"><pre>id: 01M7S3H4C3F1NQJNY2E9X9QM8B  # added by teamrunner — keeps this agent&#x27;s history together</pre></div>
 
 <p>TeamRunner shows it as its last eight characters, <code>…E9X9QM8B</code>, often beside the name: <code>judge (…E9X9QM8B)</code>. Each run keeps a fingerprint of every member's file, so an edited prompt is a new version of the same member, with nothing for you to write. A value that is not a 26-character id is refused: delete the line, and TeamRunner writes a new one. If you copy a file by hand, delete its <code>id:</code> line so the copy gets its own.</p>
+<p>A member file shared between teams through a link that leads out of the package gets no id while it is shared: TeamRunner never writes outside the package, or through a link. <code>teamrunner gather</code> makes it the package's own copy, which then gets one. Such a link is read only with <code>--follow-links</code>; see the <a href="https://github.com/teamrunner/teamrunner#agents-shared-between-teams-links">README</a>. <em>New in 0.0.9.</em></p>
 <h3 id="parent_id"><code>parent_id:</code></h3>
 <p>Written by <code>teamrunner new &lt;name&gt; --from &lt;team&gt;</code>: every copied file gets a fresh <code>id:</code>, and <code>parent_id:</code> names the id it had. It must be a 26-character id, and you never write it.</p>
 <h3 id="description"><code>description:</code></h3>
@@ -228,7 +229,7 @@ your decision in one paragraph.</pre></div>
 <li><a href="experiment.html">experiment.md</a>: <code>change:</code> reaches a member's settings and prompt; metrics read <code>output:</code>.</li>
 <li><a href="variant.html">A variant</a>: a member file, or a prompt alone, put in place of one.</li>
 </ul>
-<p class="version">Describes TeamRunner 0.0.8. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
+<p class="version">Describes TeamRunner 0.0.9. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
 </main>
 <footer><div class="wrap"><div><p style="margin-top:8px">Copyright 2026 Kumar Muthuraman. Published and maintained by Serenity Partners LLC.</p>
       <p style="margin-top:8px">Engine and documentation: <a href="../LICENSE">GPL-3.0-or-later</a>. Designated examples, starter files and authoring guide: <a href="../templates-LICENSE">MIT-0</a>. Your own work is not automatically GPL; provider terms and third-party rights still apply.</p>

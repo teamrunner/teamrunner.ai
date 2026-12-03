@@ -99,9 +99,11 @@ Order of runs: permuted rounds from seed 1, each round one run of every conditio
 </div>
 <p>A rehearsal never counts as a result: its decisions are picked at random.</p>
 <p>The real runs need a budget. It is a ceiling on estimated spending for the whole experiment, counted at list prices, so every model in it needs a price. If step 7 showed your model's cost as <code>$?</code>, give it one first, in US dollars per million tokens. The two numbers are on the model's page at your provider:</p>
-<div class="panel"><div class="cap"><span class="label">~/.teamrunner/prices.yaml</span><span class="label">only if the cost showed as $?</span></div><pre>models:
-  openrouter/google/gemma-4-31b-it: {input: …, output: …}
+<div class="panel"><div class="cap"><span class="label">~/.teamrunner/settings.yaml</span><span class="label">only if the cost showed as $?</span></div><pre>price_overrides:
+  models:
+    openrouter/google/gemma-4-31b-it: {input: …, output: …}
 </pre></div>
+<p>Before 0.0.9 the prices went in <code>~/.teamrunner/prices.yaml</code>, with no <code>price_overrides:</code> line and the rest moved two spaces left; 0.0.9 still reads that file until <code>settings.yaml</code> has a <code>price_overrides:</code>.</p>
 <p>Then add the ceiling to <code>experiment.md</code>, above the second <code>---</code>:</p>
 <div class="panel"><div class="cap"><span class="label">experiments/share_first_or_not/experiment.md</span><span class="label">add these lines</span></div><pre>limits:
   max_cost_usd: 5.00

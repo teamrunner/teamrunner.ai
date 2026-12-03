@@ -84,7 +84,7 @@ Does the model arguing for the topic change who wins the debate?</pre></div>
 ├── conditions/      built by TeamRunner, rebuilt before every run
 └── runs/            one folder per run</pre></div>
 
-<p>Only <code>experiment.md</code> is needed. The experiment must be outside the team it studies: an experiment folder inside the team's package is refused, so nothing it makes lands in the team.</p>
+<p>Only <code>experiment.md</code> is needed. The experiment must be outside the team it studies: an experiment folder inside the team's package is refused, so nothing it makes lands in the team. A team whose package holds a link leading out of it stops the experiment before any condition is built, unless you give <code>--follow-links</code>, which follows it only into your teamrunner workspace. <em>New in 0.0.9.</em></p>
 <h2 id="the-settings-block">The settings block</h2>
 <p>The settings go at the top, between two lines of <code>---</code>. A file that does not start that way is refused. Any word the file does not know is refused with the nearest known word (<code>replicates</code> → did you mean <code>replications</code>?), and two old words say what replaced them: <code>patch:</code> is now <code>change:</code>, and <code>conditions_order:</code> is gone because the order is drawn from <code>seed:</code>.</p>
 <table>
@@ -288,7 +288,7 @@ factors:
 <li><a href="variant.html">A variant</a>: the files <code>change:</code> puts in place.</li>
 <li><a href="task.html">A task</a>, <a href="answer_key.html">an answer key</a>, <a href="evaluator.html">an evaluator</a>.</li>
 </ul>
-<p class="version">Describes TeamRunner 0.0.8. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
+<p class="version">Describes TeamRunner 0.0.9. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
 </main>
 <footer><div class="wrap"><div><p style="margin-top:8px">Copyright 2026 Kumar Muthuraman. Published and maintained by Serenity Partners LLC.</p>
       <p style="margin-top:8px">Engine and documentation: <a href="../LICENSE">GPL-3.0-or-later</a>. Designated examples, starter files and authoring guide: <a href="../templates-LICENSE">MIT-0</a>. Your own work is not automatically GPL; provider terms and third-party rights still apply.</p>

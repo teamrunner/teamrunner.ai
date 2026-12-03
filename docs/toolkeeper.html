@@ -119,7 +119,7 @@ ask the web toolkeeper.</pre></div>
 <p>The terms can also go on lines of their own, indented under the tool. <code>{}</code> means no terms of your own: the defaults below apply.</p>
 <ul>
 <li><strong>One tool.</strong> A toolkeeper holds one tool, so its terms always mean one thing. Two tools are refused, saying to split the file into one toolkeeper per tool. A member who needs two tools asks two toolkeepers.</li>
-<li><strong>A built-in tool.</strong> The name must be one of the <a href="#the-built-in-tools">built-in tools</a>: <code>web_search_brave</code>, <code>read_page</code>, <code>read_file</code>, <code>run_code</code>, <code>read_email</code>, <code>save_draft</code>. A misspelled one is refused with the nearest name (<code>web_serch</code> → did you mean <code>web_search_brave</code>?).</li>
+<li><strong>A built-in tool, or a connection's tool.</strong> The name must be one of the <a href="#the-built-in-tools">built-in tools</a>: <code>web_search_brave</code>, <code>read_page</code>, <code>read_file</code>, <code>run_code</code>, <code>read_email</code>, <code>save_draft</code>, <code>about_now</code>; or <a href="#a-connections-tool">a connection's tool</a>, written <code>connection.tool</code>, such as <code>gmail.search_threads</code>. <em>New in 0.0.9.</em> A misspelled one is refused with the nearest name (<code>web_serch</code> → did you mean <code>web_search_brave</code>?).</li>
 <li><strong>Its own terms only.</strong> Each tool takes the <a href="#the-terms">general terms</a> and some of its own. A term the tool does not take is refused, naming the ones it does (<code>read_file</code> has no guardrail <code>domains</code>). The old word <code>max_calls</code> is refused: it is now <code>calls_per_turn</code>.</li>
 <li><strong>Values of the right kind.</strong> A term with a value of the wrong kind is refused at its line: <code>calls_per_turn: lots</code> (a whole number, 1 or more), <code>network: yes</code> (<code>true</code> or <code>false</code>), <code>domains: example.org</code> (a list in brackets), <code>only_input: [a]</code> (one name, not a list). <em>New in 0.0.7.</em></li>
 <li><strong>A toolkeeper with no <code>tools:</code></strong> is refused. So are <code>tools:</code> left empty, a list (<code>tools: [web_search_brave]</code>), and a tool with nothing after its colon: write <code>{}</code>.</li>
@@ -246,6 +246,21 @@ access:
 <td><code>save_draft</code></td>
 <td><code>true</code></td>
 </tr>
+<tr>
+<td><a href="#timezone"><code>timezone</code></a></td>
+<td><code>about_now</code></td>
+<td>the computer's time zone</td>
+</tr>
+<tr>
+<td><a href="#fixed"><code>fixed</code></a></td>
+<td><code>about_now</code></td>
+<td>none: the real time</td>
+</tr>
+<tr>
+<td><a href="#arguments"><code>arguments</code></a></td>
+<td>a connection's tool</td>
+<td>every argument the tool takes</td>
+</tr>
 </tbody>
 </table>
 <p>TeamRunner keeps the terms, not the member: the member is never shown them (unless the sign on the door says so) and simply hears "Refused: …" when it goes past one. Every request records the terms that applied.</p>
@@ -275,10 +290,16 @@ access:
 <p>The name of one of the team's inputs: <code>only_input: email_id</code>. <code>read_email</code> then hands over only the email whose id this run was given in that input, and refuses any other. It must name an input a prompt uses as <code>{{email_id}}</code>; a name no prompt uses is refused with the nearest one.</p>
 <h3 id="reply_only"><code>reply_only:</code></h3>
 <p><code>true</code> or <code>false</code>, default <code>true</code>. With <code>true</code>, a draft goes only to the sender of the email it answers (its <code>Reply-To</code>, else its <code>From</code>); a draft addressed to anyone else is refused. With <code>false</code>, the member may name another address.</p>
+<h3 id="timezone"><code>timezone:</code></h3>
+<p>The time zone <code>about_now</code> tells the time in, by its name: <code>timezone: Europe/London</code>. Default the computer's own. A name it does not know is refused, with an example of one it does. <em>New in 0.0.9.</em></p>
+<h3 id="fixed"><code>fixed:</code></h3>
+<p>A date and time, <code>fixed: 2026-11-09T08:30</code>: the clock then always tells that one moment, read in the clock's time zone unless it gives its own offset. For tests and experiments, so every run sees the same day. Without it, the clock tells the real time. Anything that is not a date and time is refused. <em>New in 0.0.9.</em></p>
+<h3 id="arguments"><code>arguments:</code></h3>
+<p>For a <a href="#a-connections-tool">connection's tool</a>: the only arguments passed on to it, <code>arguments: [to, subject, body]</code>. The model is shown only those, and a request with any other (such as <code>bcc</code>) is refused and logged. Write it on any tool that writes. The check before a run refuses a name the tool does not take, and an argument the tool needs that the list leaves out. Without it, every argument the tool takes is passed on. <em>New in 0.0.9.</em></p>
 <h2 id="the-built-in-tools">The built-in tools</h2>
 <p>Every tool ships with TeamRunner, so a toolkeeper copied into another team runs there unchanged. Each takes the general terms (<code>calls_per_turn</code>, <code>calls_per_run</code>, <code>timeout</code>) and its own.</p>
 <h3 id="web_search_brave"><code>web_search_brave</code></h3>
-<p>A query in; titles, links and snippets out, from Brave Search. Its own terms: <a href="#max_results"><code>max_results</code></a>, <a href="#domains"><code>domains</code></a>, <a href="#keep_results"><code>keep_results</code></a>. It needs a Brave Search API key, <code>BRAVE_API_KEY</code>, in <code>~/.teamrunner/.env</code>; plain <code>teamrunner validate</code> looks for it. A search costs $0.005 at Brave's list price, and a run's cost counts it, with models and tools shown apart. A run's <code>--max-cost</code> sets the search's price aside before it is made, and refuses it, "the run's cost ceiling is reached", when it does not fit. <em>New in 0.0.7.</em> A different price can go in <code>~/.teamrunner/prices.yaml</code>.</p>
+<p>A query in; titles, links and snippets out, from Brave Search. Its own terms: <a href="#max_results"><code>max_results</code></a>, <a href="#domains"><code>domains</code></a>, <a href="#keep_results"><code>keep_results</code></a>. It needs a Brave Search API key, <code>BRAVE_API_KEY</code>, in <code>~/.teamrunner/.env</code>; plain <code>teamrunner validate</code> looks for it. A search costs $0.005 at Brave's list price, and a run's cost counts it, with models and tools shown apart. A run's <code>--max-cost</code> sets the search's price aside before it is made, and refuses it, "the run's cost ceiling is reached", when it does not fit. <em>New in 0.0.7.</em> A different price can go under <code>price_overrides:</code> in <code>~/.teamrunner/settings.yaml</code>.</p>
 <h3 id="read_page"><code>read_page</code></h3>
 <p>A link in; the page's text out. It reads web pages, online PDFs and plain text. Its own terms: <a href="#domains"><code>domains</code></a>, <a href="#max_chars"><code>max_chars</code></a>, <a href="#types"><code>types</code></a>. It needs no key. Links must start with <code>http://</code> or <code>https://</code>. It never reads this computer or its local network, even through a redirect, and refuses a page larger than 25 MB or a kind of file it cannot read. When a site answers with an error, the member is told the code (<code>The site answered 404 (Not Found).</code>).</p>
 <h3 id="read_file"><code>read_file</code></h3>
@@ -289,6 +310,30 @@ access:
 <p>An email's id in; its sender, recipients, date, subject, text and the names of any attachments out. Its own terms: <a href="#mailbox"><code>mailbox</code></a>, <a href="#max_chars"><code>max_chars</code></a>, <a href="#only_input"><code>only_input</code></a>.</p>
 <h3 id="save_draft"><code>save_draft</code></h3>
 <p>The id of the email it answers and the reply's text in (and, optionally, who it goes to). The draft is saved as <code>runs/&lt;run&gt;/work/outbox/&lt;id&gt;.eml</code>, for a person to read. Nothing is ever sent. One draft per email: a second is refused. Its own terms: <a href="#mailbox"><code>mailbox</code></a>, <a href="#max_chars"><code>max_chars</code></a>, <a href="#reply_only"><code>reply_only</code></a>.</p>
+<h3 id="about_now"><code>about_now</code></h3>
+<p>Nothing in; today's date, the day of the week, the time and the time zone out, from this computer's clock. Its own terms: <a href="#timezone"><code>timezone</code></a>, <a href="#fixed"><code>fixed</code></a>. It needs no key and costs nothing. There is no <code>{{today}}</code>: a prompt that needs the date says to ask the clock, a toolkeeper holding <code>about_now</code>. Three more names of its family are kept for later versions: <code>about_you</code> (facts about the person the team works for), <code>about_org</code> (facts about their organization) and <code>about_run</code> (facts about the run, such as its cost so far); a toolkeeper that names one is told it comes in a later version. <em>New in 0.0.9.</em></p>
+<h2 id="a-connections-tool">A connection's tool</h2>
+<p>A toolkeeper can hold one tool of an MCP server you connected on your computer: Gmail, Google Calendar, or any other server that speaks the Model Context Protocol. <em>New in 0.0.9.</em></p>
+<div class="panel" markdown="0"><pre>---
+description: Leaves one reply in Gmail Drafts; cannot send
+kind: toolkeeper
+tools:
+  gmail.create_draft: {arguments: [to, subject, body], calls_per_turn: 1, calls_per_run: 1}
+access:
+  clerk: standard
+---
+I leave a reply in your Gmail Drafts folder, where you read it before
+anything is sent. Send me who it goes to, the subject and the reply's text.</pre></div>
+
+<ul>
+<li><strong>The team names the tool; your computer says what <code>gmail</code> is.</strong> The tool is written <code>connection.tool</code>. The connection is made once, on each computer, with <code>teamrunner connect gmail</code> (or <code>gcal</code>, or any server with <code>--url</code>), or <strong>Connections</strong> in the browser page. It is kept under <code>connections:</code> in <code>~/.teamrunner/settings.yaml</code>, never in a team, and its sign-in in <code>~/.teamrunner/sign-ins/</code>, readable only by you.</li>
+<li><strong>Its terms:</strong> the general ones (<code>calls_per_turn</code>, <code>calls_per_run</code>, <code>timeout</code>) and <a href="#arguments"><code>arguments</code></a>.</li>
+<li><strong>One tool, still.</strong> The toolkeeper holds one tool of the server, so no other is ever shown to the team. To search mail and read threads, write two toolkeepers.</li>
+<li><strong>The check before a run</strong> checks each connection's tool: connected on this computer, signed in, the server has the tool, and <code>arguments:</code> names only arguments it takes and every one it needs. A rehearsal needs the connection but no sign-in, and calls nothing.</li>
+<li><strong>Google asks you.</strong> Before Google lets a team read your mail it may ask you to approve the call, with its own choices (allow once, always allow this tool, deny). A run in the terminal pauses and asks; a run from the browser page shows a dialog. TeamRunner never chooses for you: with nobody there to answer (a <code>--quiet</code> run, an experiment), the call is refused. The time you take does not count against <code>timeout</code>, and what you chose is logged.</li>
+<li><strong>What it reads is kept.</strong> An email a toolkeeper read is in the run folder, and goes to the model provider of the member who asked, like any tool's result.</li>
+</ul>
+<p>Gmail's tools include <code>search_threads</code>, <code>get_thread</code>, <code>list_drafts</code> and <code>create_draft</code>; Calendar's, <code>list_events</code>, <code>get_event</code> and <code>search_events</code>. For Google, TeamRunner asks only to read mail, write drafts and read calendar events. A team is shown only the tools its toolkeepers name, so read a team's toolkeepers before you run it: <code>teamrunner explain</code> lists them.</p>
 <h2 id="the-body-the-sign-on-the-door">The body: the sign on the door</h2>
 <p>Everything below the second <code>---</code> is what every member who may use the toolkeeper is told about it, so it knows what to ask for. A member's body is its private prompt; a toolkeeper's body is posted on the door. Say what to send and what comes back: "Send me a link to a PDF and I return its text." It can also guide good use, as the <code>fact_checked</code> example's <code>web.md</code> does with the Crossref links to try.</p>
 <p>It is not a prompt, and nothing reads it but the members: <code>{{…}}</code> in it is not filled in. Members who may not use the toolkeeper never see it.</p>
@@ -308,10 +353,10 @@ access:
 <ul>
 <li><code>kind:</code> that is not one word, a misspelled kind, or <code>kind: gate</code> (now <code>kind: toolkeeper</code>).</li>
 <li><code>model:</code>, <code>params:</code> or <code>output:</code> on a toolkeeper; a word a member file does not know.</li>
-<li>No <code>tools:</code>; <code>tools:</code> empty, a list, or with nothing after the tool's name; two tools; a tool that is not built in.</li>
+<li>No <code>tools:</code>; <code>tools:</code> empty, a list, or with nothing after the tool's name; two tools; a tool that is neither built in nor written <code>connection.tool</code>; <code>about_you</code>, <code>about_org</code> or <code>about_run</code>, which come in a later version.</li>
 <li>A term the tool does not take, <code>max_calls</code>, or a value of the wrong kind.</li>
 <li>In <code>access:</code>, a name that is not a member of this team, the toolkeeper itself, another toolkeeper, or a value other than <code>standard</code>, <code>deny</code> or terms in braces. The same for <code>others:</code>.</li>
-<li><code>only_input:</code> naming an input no prompt uses.</li>
+<li><code>only_input:</code> naming an input no prompt uses; a <code>timezone:</code> it does not know; a <code>fixed:</code> that is not a date and time.</li>
 <li><code>tools:</code>, <code>access:</code> or <code>others:</code> on a member that is not a toolkeeper.</li>
 <li>A <code>tools/</code> folder in the package.</li>
 <li>What looks like an API key in a team's files, Brave keys included. <em>New in 0.0.7.</em></li>
@@ -325,7 +370,7 @@ access:
 <li><a href="team_yaml.html#default_inputs">team.yaml</a>: the inputs <code>only_input:</code> names.</li>
 <li><a href="experiment.html#change">experiment.md</a>: an experiment can replace a toolkeeper's whole file in one condition, or remove it.</li>
 </ul>
-<p class="version">Describes TeamRunner 0.0.8. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
+<p class="version">Describes TeamRunner 0.0.9. Something wrong or unclear? <a href="https://github.com/teamrunner/teamrunner/issues">Tell us on GitHub</a>.</p>
 </main>
 <footer><div class="wrap"><div><p style="margin-top:8px">Copyright 2026 Kumar Muthuraman. Published and maintained by Serenity Partners LLC.</p>
       <p style="margin-top:8px">Engine and documentation: <a href="../LICENSE">GPL-3.0-or-later</a>. Designated examples, starter files and authoring guide: <a href="../templates-LICENSE">MIT-0</a>. Your own work is not automatically GPL; provider terms and third-party rights still apply.</p>
