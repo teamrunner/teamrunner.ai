@@ -412,7 +412,7 @@ teamrunner runs hello</pre>
     if(t.from==='judge') return 'eOut J';
     return '';
   }
-  function stopReplay(){clearTimeout(rp.timer);rp.live=false;watch.textContent='▶ Watch a real run'}
+  function stopReplay(){clearTimeout(rp.timer);rp.live=false;txlist.removeAttribute('aria-busy');watch.textContent='▶ Watch a real run'}
   function finish(){
     stopReplay(); var r=rp.run;
     txlist.querySelectorAll('.typing').forEach(function(b){b.classList.remove('typing');b.innerHTML=md(b.dataset.src)});
