@@ -127,7 +127,7 @@ sentences.</pre></div>
 <p>The evaluator's name, which starts each of its measures (<code>evidence.better</code>) and names the file its grades are kept in, <code>evaluations/&lt;name&gt;.jsonl</code>. Without it, the name is the file's name without its ending.</p>
 <p>A name uses letters, digits, <code>_</code> and <code>-</code>. Anything else is refused, and so is a file named with a dot or a space (<code>evidence.v2.md</code>) that has no <code>name:</code> line. <em>New in 0.0.7.</em> Two metrics in one experiment with the same name are refused.</p>
 <h3 id="model"><code>model:</code></h3>
-<p>The model that grades, written <code>provider/name</code>: <code>model: anthropic/claude-sonnet-5-5</code>. An evaluator always names its own model; it never takes the team's, so <code>model:</code> is needed, and a model with no provider (<code>gpt-5</code>) or a team's profile (<code>engineer.yaml</code>) is refused.</p>
+<p>The model that grades, written <code>provider/name</code>: <code>model: anthropic/claude-sonnet-5-5</code>. An evaluator always names its own model; it never takes the team's, so <code>model:</code> is needed, and a model with no provider (<code>gpt-6-luna</code>) or a team's profile (<code>engineer.yaml</code>) is refused.</p>
 <p>Its key is needed, as a member's is, in <code>~/.teamrunner/.env</code>. It is looked for when the evaluations start: without it nothing is evaluated, the message names the key to add, and the runs are kept to be evaluated next time. Under a cost ceiling, the model needs a list price, or nothing starts.</p>
 <p>Choose a model that is not one of the team's when you can, so the grader is not grading its own words.</p>
 <h3 id="params"><code>params:</code></h3>

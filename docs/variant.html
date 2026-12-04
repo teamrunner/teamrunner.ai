@@ -161,7 +161,7 @@ params:
 <p><code>models/engineer: file:variants/engineer_hot.yaml</code> replaces the team's <code>models/engineer.yaml</code>, so every member that uses that profile gets the new settings. The name can be written with or without <code>.yaml</code>. A profile the team lacks is added (<code>models/fast: file:…</code>); a misspelled one is refused with the nearest (<code>models/engneer</code> → did you mean <code>models/engineer</code>?). Its <code>params:</code> take the model settings list only. <em>New in 0.0.7.</em></p>
 <h3 id="a-settings-text">A setting's text</h3>
 <p>Plain text, which becomes one setting's value.</p>
-<p><code>lily.description: file:variants/lily_desc.txt</code> gives Lily's <code>description:</code> the file's text. The whole file is the value, a final line break included, so it suits text settings such as <code>description:</code>. For a short value, write it in <code>change:</code> itself (<code>lily.model: openai/gpt-5</code>).</p>
+<p><code>lily.description: file:variants/lily_desc.txt</code> gives Lily's <code>description:</code> the file's text. The whole file is the value, a final line break included, so it suits text settings such as <code>description:</code>. For a short value, write it in <code>change:</code> itself (<code>lily.model: openai/gpt-6-luna</code>).</p>
 <h2 id="how-a-variant-is-named">How a variant is named</h2>
 <p>Nothing in a variant names where it goes: the line in <code>change:</code> does. The variant's own file name is yours to choose, and it lands in the condition's copy under the name the change gives it:</p>
 <table>

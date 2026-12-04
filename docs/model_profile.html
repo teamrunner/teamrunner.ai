@@ -88,8 +88,8 @@ params:
 <p>The profile's model, written <code>provider/name</code>: <code>name: anthropic/claude-haiku-5-5</code>, <code>name: ollama/llama3.2</code>.</p>
 <ul>
 <li><strong>Needed.</strong> A profile without it, an empty file included, is refused: "<code>name:</code> is missing".</li>
-<li><strong>One model.</strong> A list (<code>openai/gpt-5, openai/gpt-5-mini</code>) is refused: a profile names one model, so to have a backup, list profiles in <code>model:</code> instead. A model with no provider (<code>gpt-5</code>) and another profile (<code>other.yaml</code>) are refused too.</li>
-<li><strong>A provider TeamRunner does not know</strong> (<code>opnai/gpt-5</code>) is refused with the nearest one; so is a <code>teamrunner/</code> model other than <code>teamrunner/demoLLM</code>.</li>
+<li><strong>One model.</strong> A list (<code>openai/gpt-6-luna, openai/gpt-6-sol</code>) is refused: a profile names one model, so to have a backup, list profiles in <code>model:</code> instead. A model with no provider (<code>gpt-6-luna</code>) and another profile (<code>other.yaml</code>) are refused too.</li>
+<li><strong>A provider TeamRunner does not know</strong> (<code>opnai/gpt-6-luna</code>) is refused with the nearest one; so is a <code>teamrunner/</code> model other than <code>teamrunner/demoLLM</code>.</li>
 <li>As with any model, plain <code>validate</code> and every <code>run</code> ask the provider whether it serves the model, and look for its key; <code>validate --offline</code> does not.</li>
 </ul>
 <h3 id="params"><code>params:</code></h3>
@@ -100,7 +100,7 @@ params:
 <ul>
 <li><strong><code>default_model: careful.yaml</code></strong> in <a href="team_yaml.html#default_model">team.yaml</a>: every member of the team that has no <code>model:</code> line.</li>
 <li><strong><code>model: careful.yaml</code></strong> in <a href="member.html#model">a member</a>: that member, whatever the team's default.</li>
-<li><strong>Backups.</strong> A list may mix profiles and models, in order of preference: <code>model: careful.yaml, openai/gpt-5</code>. Each profile in it brings its own settings. Before the first turn, the member gets the first one available.</li>
+<li><strong>Backups.</strong> A list may mix profiles and models, in order of preference: <code>model: careful.yaml, openai/gpt-6-luna</code>. Each profile in it brings its own settings. Before the first turn, the member gets the first one available.</li>
 <li><strong>A profile that is not there</strong> is refused at the line that names it, with the nearest profile's name if one is close (<code>carefull.yaml</code> → did you mean <code>careful.yaml</code>?).</li>
 </ul>
 <p><strong>The member's own settings win, key by key.</strong> A member that names a profile and has <code>params:</code> of its own runs with the profile's settings, each replaced by the member's where both give one:</p>

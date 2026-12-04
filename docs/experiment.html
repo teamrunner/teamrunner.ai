@@ -172,7 +172,7 @@ Does the model arguing for the topic change who wins the debate?</pre></div>
 </thead>
 <tbody>
 <tr>
-<td><code>for.model: openai/gpt-5</code></td>
+<td><code>for.model: openai/gpt-6-luna</code></td>
 <td>one setting of the member <code>for</code></td>
 <td>the new value</td>
 </tr>
@@ -234,9 +234,9 @@ factors:
         chair: file:variants/chair_leader.md
   model:
     - label: small
-      change: {emma.model: openai/gpt-5-mini}
+      change: {emma.model: openai/gpt-6-sol}
     - label: large
-      change: {emma.model: openai/gpt-5}</pre></div>
+      change: {emma.model: openai/gpt-6-luna}</pre></div>
 
 <p>This makes four conditions: <code>flat+small</code>, <code>flat+large</code>, <code>visible+small</code>, <code>visible+large</code>. Each condition is named by its levels, joined with <code>+</code>, and <code>runs.csv</code> keeps each factor's level in a column of its own (<code>factor_leader</code>, <code>factor_model</code>). <em>New in 0.0.7.</em></p>
 <ul>

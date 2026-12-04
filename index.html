@@ -436,11 +436,12 @@ teamrunner runs hello</pre>
     body.dataset.src=src; body.classList.add('typing');
     var txt=plainText(src), n=0, step=Math.max(6,Math.ceil(txt.length/90));
     if(reduce){body.classList.remove('typing');body.innerHTML=md(src);rp.timer=setTimeout(done,500);return}
+    txlist.setAttribute('aria-busy','true'); // a screen reader hears the turn once, when it is whole
     (function tick(){
-      if(!rp.live)return;
+      if(!rp.live){txlist.removeAttribute('aria-busy');return}
       n+=step; body.textContent=txt.slice(0,n); txlist.scrollTop=txlist.scrollHeight;
       if(n<txt.length)rp.timer=setTimeout(tick,28);
-      else{body.classList.remove('typing');body.innerHTML=md(src);txlist.scrollTop=txlist.scrollHeight;rp.timer=setTimeout(done,700)}
+      else{body.classList.remove('typing');body.innerHTML=md(src);txlist.removeAttribute('aria-busy');txlist.scrollTop=txlist.scrollHeight;rp.timer=setTimeout(done,700)}
     })();
   }
   function tally(){ // every run we recorded on the motion, counted from the published records, not written by hand
