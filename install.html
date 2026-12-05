@@ -134,6 +134,7 @@ completed · 3 turns · 0.0s · ≈ $0.0000</pre>
   <ul>
     <li><b><code>uv</code> or <code>teamrunner</code>: command not found.</b> Close the terminal and open a new one. If it still isn’t found, run <code>uv tool update-shell</code>, then open a new terminal again.</li>
     <li><b>Windows can’t find <code>winget</code>.</b> See the <a href="https://docs.astral.sh/uv/getting-started/installation/">official uv installation guide</a> for other ways to install uv, then return to step 2 above.</li>
+    <li><b>Windows on ARM</b> (Snapdragon and other ARM laptops): install with an x64 Python, which Windows runs for you: <code>uv tool install --python cpython-3.13-windows-x86_64-none teamrunner</code>. Some packages TeamRunner needs are not yet built for ARM Windows, so an ARM Python cannot install it.</li>
     <li><b><code>Failed to build `pyyaml`</code> (often on Windows).</b> uv picked a Python too new for one of TeamRunner’s parts. Install with a tested Python instead: <code>uv tool install teamrunner --python 3.13</code>.</li>
     <li><b>Anything else:</b> <a href="https://github.com/teamrunner/teamrunner/issues/new/choose">open an issue</a> or write to hello@teamrunner.ai, with what you typed and what it printed.</li>
   </ul>
